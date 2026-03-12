@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-home-dark" data-page="🏠 Home Page">
+    <div class="dark-bg"></div>
+    <div class="noise-overlay"></div>
+
+    <main class="dark-container">
+        <!-- Header -->
+        <header class="dark-header">
+            <span class="header-line"></span>
+            <span class="header-text">SPECIAL DAY</span>
+            <span class="header-line"></span>
+        </header>
+
+        <!-- Profile Section -->
+        <section class="profile-dark">
+            <div class="photo-container">
+                <div class="photo-glow"></div>
+                <img src="/Perlengkapan/photo/profil.jpg" alt="Photo">
+            </div>
+            
+            <h1 class="name-dark">Fatimah Aulia Zahra</h1>
+            <div class="quote-container">
+                <span class="quote-mark">"</span>
+                <p class="quote-dark">
+                    Selamat ulang tahun adik. Di umur yang sekarang, perjalanan hidupmu masih panjang dan penuh cerita. Teruslah melangkah dengan cara yang kamu pilih sendiri. Enjoying ur life 
+                </p>
+                <span class="quote-mark close">"</span>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="section-divider">
+            <span></span>
+            <span>✦</span>
+            <span></span>
+        </div>
+
+        <!-- Photo Slider Section -->
+        <section class="gallery-dark">
+            <h2 class="section-title-dark">TOP 3 CUTIES MONKEY</h2>
+            
+            <!-- Swipe Container -->
+            <div class="photo-slider-container">
+                <div class="photo-slider" id="photoSlider">
+                    <!-- Slide 1 -->
+                    <div class="photo-slide active" data-slide="0">
+                        <div class="blur-container">
+                            <img src="Perlengkapan/photo/image.jpg" alt="Memory 1" class="blur-img">
+                            <div class="click-overlay" onclick="openPhoto(0)">
+                                <span>Klik untuk lihat</span>
+                            </div>
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">Entahlah aku menemukannya di google photo</p>
+                            <span class="caption-date">Umknown</span>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="photo-slide next" data-slide="1">
+                        <div class="blur-container">
+                            <img src="Perlengkapan/photo/profil.jpg" alt="Memory 2" class="blur-img">
+                            <div class="click-overlay" onclick="openPhoto(1)">
+                                <span>Klik untuk lihat</span>
+                            </div>
+                        </div>
+                        <div class="slide-caption">
+                            <p class="caption-text">Seharusnya disini ada foto kamu tapi aku malas mencarinya</p>
+                            <span class="caption-date">Unknown</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button class="slider-arrow prev" id="prevArrow" onclick="changeSlide(-1)" style="opacity: 0; pointer-events: none;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button class="slider-arrow next" id="nextArrow" onclick="changeSlide(1)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+
+                <!-- Dots Indicator -->
+                <div class="slider-dots">
+                    <span class="dot active" onclick="goToSlide(0)"></span>
+                    <span class="dot" onclick="goToSlide(1)"></span>
+                </div>
+
+                <!-- Swipe Hint -->
+                <div class="swipe-hint">
+                    <span>← Geser untuk lihat foto lain →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="section-divider">
+            <span></span>
+            <span>✦</span>
+            <span></span>
+        </div>
+
+        <!-- Letter CTA -->
+        <section class="letter-cta-dark">
+            <p class="cta-label">Ada sesuatu lagi</p>
+            <button class="cta-button" onclick="goToNext()">
+                <span>Baca Surat</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </section>
+    </main>
+
+    <!-- Photo Modal -->
+    <div class="dark-modal" id="photoModal">
+        <div class="modal-backdrop" onclick="closePhoto()"></div>
+        <div class="modal-content">
+            <button class="modal-close-dark" onclick="closePhoto()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <img id="modalImg" src="" alt="Memory">
+            <div class="modal-nav">
+                <button onclick="changePhoto(-1)">‹</button>
+                <span id="photoCounter">1 / 2</span>
+                <button onclick="changePhoto(1)">›</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photos = [
+            'Perlengkapan/photo/image.jpg',
+            'Perlengkapan/photo/profil.jpg'
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = 2;
+        let currentPhoto = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        // Slider functions
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide < 0 || newSlide >= totalSlides) return;
+            
+            goToSlide(newSlide);
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.photo-slide');
+            const dots = document.querySelectorAll('.dot');
+            const prevArrow = document.getElementById('prevArrow');
+            const nextArrow = document.getElementById('nextArrow');
+            
+            // Update slides
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev', 'next');
+                if (i === index) {
+                    slide.classList.add('active');
+                } else if (i < index) {
+                    slide.classList.add('prev');
+                } else {
+                    slide.classList.add('next');
+                }
+            });
+            
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            // Update arrows
+            prevArrow.style.opacity = index === 0 ? '0' : '1';
+            prevArrow.style.pointerEvents = index === 0 ? 'none' : 'auto';
+            nextArrow.style.opacity = index === totalSlides - 1 ? '0' : '1';
+            nextArrow.style.pointerEvents = index === totalSlides - 1 ? 'none' : 'auto';
+            
+            currentSlide = index;
+        }
+
+        // Touch/Swipe support
+        const slider = document.getElementById('photoSlider');
+        
+        slider.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        slider.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    changeSlide(1);
+                } else {
+                    // Swipe right - prev slide
+                    changeSlide(-1);
+                }
+            }
+        }
+
+        // Modal functions
+        function openPhoto(index) {
+            currentPhoto = index;
+            document.getElementById('modalImg').src = photos[index];
+            document.getElementById('photoCounter').textContent = `${index + 1} / ${photos.length}`;
+            document.getElementById('photoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhoto() {
+            document.getElementById('photoModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changePhoto(dir) {
+            currentPhoto = (currentPhoto + dir + photos.length) % photos.length;
+            document.getElementById('modalImg').src = photos[currentPhoto];
+            document.getElementById('photoCounter').textContent = `${currentPhoto + 1} / ${photos.length}`;
+        }
+
+        function goToNext() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'prepare.html';
+            }, 400);
+        }
+
+        // Initialize
+        goToSlide(0);
+    </script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-message-dark" data-page="💌 Message Page">
+    <div class="dark-bg"></div>
+    <div class="noise-overlay"></div>
+
+    <main class="message-container-dark">
+        <!-- Playlist Section -->
+        <section class="playlist-section-dark">
+            <h2 class="playlist-title-dark">PILIH LAGU</h2>
+            <p class="playlist-desc">Pilih lagu untuk menemanimu membaca</p>
+
+            <!-- Custom Dropdown -->
+            <div class="custom-dropdown" id="songDropdown">
+                <div class="dropdown-trigger" onclick="toggleDropdown()">
+                    <span class="trigger-text" id="selectedSong">Pilih lagu...</span>
+                    <span class="trigger-arrow" id="dropdownArrow">▼</span>
+                </div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <!-- Dropdown items generate otomatis -->
+                </div>
+            </div>
+
+            <!-- Audio Element -->
+            <audio id="audioPlayer" preload="metadata">
+                <source id="audioSource" src="" type="audio/mpeg">
+            </audio>
+
+            <!-- MP3 Player Bar (Below Playlist) -->
+            <div class="mp3-player-inline" id="mp3Player">
+                <!-- Kiri: Info Lagu -->
+                <div class="player-info">
+                    <div class="track-name" id="trackName">-</div>
+                    <div class="track-status" id="trackStatus">Pilih lagu</div>
+                </div>
+
+                <!-- Tengah: Controls -->
+                <div class="player-controls">
+                    <button class="control-btn prev" id="prevBtn" onclick="prevSong()" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn play-pause" id="playPauseBtn" onclick="togglePlay()" disabled>
+                        <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn next" id="nextBtn" onclick="nextSong()" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Kanan: Visualizer -->
+                <div class="player-visualizer">
+                    <div class="visualizer-bars" id="playerVisualizer">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section class="letter-section-dark" id="letterSection">
+            <div class="letter-lock" id="letterLock">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <circle cx="12" cy="16" r="1"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <p>Pilih lagu untuk membuka</p>
+            </div>
+
+            <div class="letter-content" id="letterContent">
+                <!-- Cover -->
+                <div class="letter-cover" id="letterCover">
+                    <div class="cover-design">
+                        <span class="cover-icon">✦</span>
+                        <h1>Untuk Kamu</h1>
+                        <p>Dari Hatiku</p>
+                    </div>
+                    <button class="open-letter-btn" onclick="openLetter()">
+                        <span>Buka Surat</span>
+                    </button>
+                </div>
+
+                <!-- Multi Page Letter -->
+                <div class="letter-book" id="letterBook" style="display: none;">
+                    <!-- Page 1 -->
+                    <div class="letter-page active" data-page="1">
+                        <div class="page-paper">
+                            <p class="dear-line">Dear Kamu,</p>
+                            <p>
+                                Tulis pesan pertama di sini. Buat dari hati,
+                                jangan dipikir panjang-panjang. Yang penting tulus.
+                            </p>
+                            <p>
+                                ~~~~~~~~
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Page 2 -->
+                    <div class="letter-page" data-page="2">
+                        <div class="page-paper">
+                            <p>
+                                Lanjutkan pesanmu di halaman ini.
+                                Perasaan yang sulit diungkapkan biasanya.
+                            </p>
+                            <p>
+                                Cerita tentang kenangan indah kalian.
+                                Hal-hal yang membuatmu bersyukur mengenalnya.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Page 3 -->
+                    <div class="letter-page" data-page="3">
+                        <div class="page-paper">
+                            <p>
+                                Ucapan selamat ulang tahun.
+                                Harapan dan doa baik untuknya.
+                            </p>
+                            <p>
+                                Janji atau komitmen yang ingin kamu sampaikan.
+                                Rencana masa depan bersama.
+                            </p>
+                            <div class="closing-line">
+                                <p>With all my heart,</p>
+                                <span class="signature-name">Nama Kamu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Page Navigation -->
+                    <div class="page-nav">
+                        <button class="nav-arrow" id="prevPageBtn" onclick="changePage(-1)">‹</button>
+                        <span class="page-indicator" id="pageIndicator">Halaman 1 dari 3</span>
+                        <button class="nav-arrow" id="nextPageBtn" onclick="changePage(1)">›</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons-container">
+            <button class="back-btn" onclick="goBack()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span>Kembali</span>
+            </button>
+            
+            <button class="next-btn" id="finalNextBtn" onclick="goToFinal()" style="display: none;">
+                <span>Next</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // ========================================
+        // DAFTAR LAGU - TARUH FILE MP3 DI Perlengkapan/music/
+        // ========================================
+        const musicFiles = [
+            'Perlengkapan/music/2112.mp3',
+            'Perlengkapan/music/Close to You Jauh.mp3',
+            'Perlengkapan/music/DJ BUKAN AKU YANG MENCARIMU.mp3',
+            'Perlengkapan/music/DJ DIA MASALALUMU.mp3',
+            'Perlengkapan/music/Aku tidak ingin menderkan lagu'
+        ];
+
+        // Fungsi format nama file jadi judul lagu
+        function getSongTitle(filePath) {
+            let fileName = filePath.split('/').pop();
+            fileName = fileName.replace(/\.mp3$/i, '');
+            fileName = fileName.replace(/[_-]/g, ' ');
+            return fileName.replace(/\w\S*/g, function(txt) {
+                return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+            });
+        }
+
+        // Generate playlist
+        const playlist = musicFiles.map((file, index) => ({
+            index: index,
+            file: file,
+            title: getSongTitle(file)
+        }));
+
+        // State
+        let currentSongIndex = -1;
+        let isDropdownOpen = false;
+        let isPlaying = false;
+        let currentLetterPage = 1;
+        const totalLetterPages = 3;
+
+        // Elements
+        const audio = document.getElementById('audioPlayer');
+        const audioSource = document.getElementById('audioSource');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const trackName = document.getElementById('trackName');
+        const trackStatus = document.getElementById('trackStatus');
+        const playerVisualizer = document.getElementById('playerVisualizer');
+        const finalNextBtn = document.getElementById('finalNextBtn');
+
+        // Generate dropdown items
+        function generateDropdown() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.innerHTML = '';
+            
+            playlist.forEach((song) => {
+                const item = document.createElement('div');
+                item.className = 'dropdown-item';
+                item.onclick = () => selectSong(song.index);
+                item.innerHTML = `
+                    <span class="item-num">${String(song.index + 1).padStart(2, '0')}</span>
+                    <div class="item-info">
+                        <h4>${song.title}</h4>
+                    </div>
+                `;
+                menu.appendChild(item);
+            });
+        }
+
+        generateDropdown();
+
+        // Dropdown toggle
+        function toggleDropdown() {
+            isDropdownOpen = !isDropdownOpen;
+            document.getElementById('dropdownMenu').classList.toggle('open', isDropdownOpen);
+            document.getElementById('dropdownArrow').style.transform = isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        // Select song dari dropdown
+        function selectSong(index) {
+            currentSongIndex = index;
+            const song = playlist[index];
+            
+            // Update UI
+            document.getElementById('selectedSong').textContent = song.title;
+            document.getElementById('selectedSong').style.color = '#fff';
+            trackName.textContent = song.title;
+            trackStatus.textContent = 'Ready to play';
+            
+            // Show player
+            document.getElementById('mp3Player').style.display = 'flex';
+            
+            // Close dropdown
+            isDropdownOpen = false;
+            document.getElementById('dropdownMenu').classList.remove('open');
+            document.getElementById('dropdownArrow').style.transform = 'rotate(0deg)';
+            
+            // Update active state di dropdown
+            document.querySelectorAll('.dropdown-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Set audio source
+            audioSource.src = song.file;
+            audio.load();
+            
+            // Enable controls
+            playPauseBtn.disabled = false;
+            prevBtn.disabled = currentSongIndex === 0;
+            nextBtn.disabled = currentSongIndex === playlist.length - 1;
+            
+            // Try autoplay
+            tryPlay();
+            
+            // Unlock letter
+            unlockLetter();
+        }
+
+        // Try play audio
+        function tryPlay() {
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updatePlayButton();
+                    trackStatus.textContent = 'Now playing';
+                    playerVisualizer.classList.add('active');
+                }).catch(error => {
+                    console.log('Autoplay blocked:', error);
+                    isPlaying = false;
+                    updatePlayButton();
+                    trackStatus.textContent = 'Click play to start';
+                });
+            }
+        }
+
+        // Toggle play/pause
+        function togglePlay() {
+            if (currentSongIndex === -1) return;
+            
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                trackStatus.textContent = 'Paused';
+                playerVisualizer.classList.remove('active');
+            } else {
+                audio.play().then(() => {
+                    isPlaying = true;
+                    trackStatus.textContent = 'Now playing';
+                    playerVisualizer.classList.add('active');
+                }).catch(err => {
+                    console.log('Play error:', err);
+                });
+            }
+            updatePlayButton();
+        }
+
+        // Update play button icon
+        function updatePlayButton() {
+            const playIcon = playPauseBtn.querySelector('.play-icon');
+            const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+            
+            if (isPlaying) {
+                playIcon.style.display = 'none';
+                pauseIcon.style.display = 'block';
+            } else {
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            }
+        }
+
+        // Previous song
+        function prevSong() {
+            if (currentSongIndex > 0) {
+                selectSong(currentSongIndex - 1);
+            }
+        }
+
+        // Next song
+        function nextSong() {
+            if (currentSongIndex < playlist.length - 1) {
+                selectSong(currentSongIndex + 1);
+            }
+        }
+
+        // Audio ended - play next
+        audio.addEventListener('ended', () => {
+            if (currentSongIndex < playlist.length - 1) {
+                nextSong();
+            } else {
+                isPlaying = false;
+                updatePlayButton();
+                trackStatus.textContent = 'Finished';
+                playerVisualizer.classList.remove('active');
+            }
+        });
+
+        // Unlock letter
+        function unlockLetter() {
+            document.getElementById('letterLock').style.display = 'none';
+        }
+
+        // Letter navigation
+        function openLetter() {
+            document.getElementById('letterCover').style.display = 'none';
+            document.getElementById('letterBook').style.display = 'block';
+            updatePageNav();
+        }
+
+        function changePage(direction) {
+            const newPage = currentLetterPage + direction;
+            if (newPage < 1 || newPage > totalLetterPages) return;
+            
+            document.querySelector(`.letter-page[data-page="${currentLetterPage}"]`).classList.remove('active');
+            currentLetterPage = newPage;
+            document.querySelector(`.letter-page[data-page="${currentLetterPage}"]`).classList.add('active');
+            
+            updatePageNav();
+        }
+
+        function updatePageNav() {
+            document.getElementById('pageIndicator').textContent = `Halaman ${currentLetterPage} dari ${totalLetterPages}`;
+            document.getElementById('prevPageBtn').disabled = currentLetterPage === 1;
+            document.getElementById('nextPageBtn').disabled = currentLetterPage === totalLetterPages;
+            
+            // Show final Next button only on last page
+            if (currentLetterPage === totalLetterPages) {
+                finalNextBtn.style.display = 'flex';
+            } else {
+                finalNextBtn.style.display = 'none';
+            }
+        }
+
+        // Go to final page
+        function goToFinal() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'final.html';
+            }, 400);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('songDropdown');
+            if (!dropdown.contains(e.target) && isDropdownOpen) {
+                isDropdownOpen = false;
+                document.getElementById('dropdownMenu').classList.remove('open');
+                document.getElementById('dropdownArrow').style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // Go back
+        function goBack() {
+            audio.pause();
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 400);
+        }
+    </script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>

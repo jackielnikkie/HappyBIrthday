@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Surprise!</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-opening" data-page="🎁 Opening Page">
+    <!-- Cute Background -->
+    <div class="cute-bg">
+        <div class="floating-item" style="top: 10%; left: 10%;">🎈</div>
+        <div class="floating-item" style="top: 20%; right: 15%;">✨</div>
+        <div class="floating-item" style="top: 60%; left: 8%;">🌸</div>
+        <div class="floating-item" style="top: 70%; right: 10%;">🎀</div>
+        <div class="floating-item" style="top: 40%; left: 5%;">⭐</div>
+        <div class="floating-item" style="top: 80%; left: 20%;">💝</div>
+        <div class="floating-item" style="top: 15%; left: 80%;">🌟</div>
+        <div class="floating-item" style="top: 50%; right: 8%;">🎨</div>
+    </div>
+
+    <main class="opening-container">
+        <!-- Header Text -->
+        <div class="opening-text">
+            <p class="hi-text">Haiii! 👋</p>
+            <h1 class="main-title">Ada hadiah buat kamu!</h1>
+            <p class="sub-text">Buka yukkk~</p>
+        </div>
+
+        <!-- Cute Gift Box -->
+        <div class="cute-box-container" id="cuteBox" onclick="openBox()">
+            <div class="cute-box">
+                <div class="box-base">
+                    <div class="box-face front">
+                        <span class="box-emoji">🎁</span>
+                    </div>
+                    <div class="box-face back"></div>
+                    <div class="box-face right"></div>
+                    <div class="box-face left"></div>
+                    <div class="box-face top">
+                        <div class="ribbon-cross">
+                            <div class="ribbon-h"></div>
+                            <div class="ribbon-v"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sparkles">
+                    <span class="sparkle">✨</span>
+                    <span class="sparkle">⭐</span>
+                    <span class="sparkle">💫</span>
+                </div>
+            </div>
+            <div class="tap-hint">
+                <span class="finger">👆</span>
+                <p>Klik aku!</p>
+            </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="decoration">
+            <div class="cloud cloud-1">☁️</div>
+            <div class="cloud cloud-2">☁️</div>
+            <div class="star star-1">⭐</div>
+            <div class="star star-2">🌟</div>
+        </div>
+    </main>
+
+    <!-- Transition -->
+    <div class="page-transition" id="transition">
+        <div class="loading-spinner">
+            <span>🎀</span>
+        </div>
+    </div>
+
+    <script>
+        function openBox() {
+            const box = document.getElementById('cuteBox');
+            const transition = document.getElementById('transition');
+            
+            // Box animation
+            box.classList.add('opening');
+            
+            // Create confetti
+            createConfetti();
+            
+            // Transition after animation
+            setTimeout(() => {
+                transition.classList.add('active');
+                setTimeout(() => {
+                    window.location.href = 'home.html';
+                }, 1000);
+            }, 1500);
+        }
+
+        function createConfetti() {
+            const colors = ['#FFB6C1', '#FFD700', '#87CEEB', '#DDA0DD', '#F0E68C', '#FFA07A'];
+            const emojis = ['🎉', '✨', '🎈', '🌸', '💝', '🎀', '⭐'];
+            
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'cute-confetti';
+                
+                const isEmoji = Math.random() > 0.5;
+                if (isEmoji) {
+                    confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.fontSize = '1.5rem';
+                } else {
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = '12px';
+                    confetti.style.height = '12px';
+                    confetti.style.borderRadius = '50%';
+                }
+                
+                confetti.style.left = '50%';
+                confetti.style.top = '50%';
+                confetti.style.position = 'fixed';
+                confetti.style.zIndex = '100';
+                
+                const angle = (Math.PI * 2 * i) / 40;
+                const velocity = 150 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 150;
+                
+                confetti.animate([
+                    { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        // Floating animation random delay
+        document.querySelectorAll('.floating-item').forEach((item, i) => {
+            item.style.animationDelay = `${i * 0.5}s`;
+        });
+    </script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>

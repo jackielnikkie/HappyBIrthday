@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemberitahuan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-offline" data-page="🔚 Final Page">
+    <div class="offline-bg">
+        <div class="offline-line line-1"></div>
+        <div class="offline-line line-2"></div>
+        <div class="offline-line line-3"></div>
+    </div>
+
+    <main class="offline-container">
+        <div class="offline-icon">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+        </div>
+
+        <h1 class="offline-title">Pemberitahuan Penting</h1>
+        
+        <div class="offline-divider">
+            <span></span>
+            <span>✦</span>
+            <span></span>
+        </div>
+
+        <p class="offline-message">
+            Website ini akan diberhentikan pada:
+        </p>
+
+        <div class="shutdown-date" id="shutdownDate">
+            
+        </div>
+
+        <p class="offline-sub">
+            Terima kasih telah mengunjungi website ini.<br>
+            Simpan kenangan indah yang telah kita bagikan.
+        </p>
+
+        <button class="restart-btn" onclick="goHome()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Kembali ke Awal</span>
+        </button>
+    </main>
+
+    <script>
+        // ========================================
+        // SET TANGGAL PENGHENTIAN WEBSITE
+        // Ganti tanggal di bawah ini
+        // ========================================
+        const shutdownDate = new Date('2026-03-30T23:59:59'); // Format: YYYY-MM-DDTHH:mm:ss
+        
+        // Format tanggal Indonesia
+        const options = { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        };
+        
+        document.getElementById('shutdownDate').textContent = 
+            shutdownDate.toLocaleDateString('id-ID', options);
+
+        function goHome() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 400);
+        }
+    </script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>

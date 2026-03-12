@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prepare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-prepare-dark" data-page="⚠️ Prepare Page">
+    <div class="dark-bg"></div>
+    <div class="noise-overlay"></div>
+
+    <main class="prepare-container-dark">
+        <div class="prepare-content">
+            <span class="prepare-label">SEBELUM LANJUT</span>
+            
+            <h1 class="prepare-title">Bersiaplah Nona</h1>
+            
+            <div class="prepare-line"></div>
+            
+            <p class="prepare-text">
+                Halaman berikutnya berisi pesan<br>
+                dari kepala ku.
+            </p>
+            
+            <p class="prepare-sub">
+                Diperuntukkan untukmu yang membaca ini.<br>
+                Dengan segala kerendahan hati.
+            </p>
+
+            <button class="prepare-btn" onclick="goToMessage()">
+                <span>Lanjutkan</span>
+                <div class="btn-line"></div>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        function goToMessage() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'message.html';
+            }, 400);
+        }
+    </script>
+    <script src="js/tracker.js"></script>
+</body>
+</html>
