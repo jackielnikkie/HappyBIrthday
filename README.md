@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # 🎁 Birthday Gift Website
 
 Website ucapan ulang tahun dengan tema dual:
